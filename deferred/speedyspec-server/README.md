@@ -43,6 +43,11 @@ scheduling API, the runner, and the server's scheduler. A fresh reviewer read ea
 Important findings were fixed before merge. Its 32 open Minor findings, 27 from the port and 5 from multisite cron
 (#110), are in [wp-cron.md](wp-cron.md). Recorded 2026-11-23, checked against main after #110.
 
+### The Secrets API
+
+The Secrets API (#177, #178, #180, with the CI fix in #181) ran as three phases, each with its own final review. Its
+Minor findings and smaller follow-ups are in [secrets-api.md](secrets-api.md). Recorded 2026-12-01.
+
 ### The server's own plans
 
 The server itself was built from seven plans in November 2026: the server foundation (merged before #1), managed
@@ -115,4 +120,5 @@ Left out, because they were fixed or ruled on:
 | [kses.md](kses.md) | `speedyspec-wp-kses*`, `-wp-html-syntax` | 6, plus 2 speed goals |
 | [text-formatting.md](text-formatting.md) | `speedyspec-wp-text*`, `-wp-html-split`, `compat/formatting` | 42, plus 3 follow-ups and 3 speed goals |
 | [unified-operation-api.md](unified-operation-api.md) | `speedyspec-operation*`, `-transport*`, `-rest*`, `-xmlrpc*`, `-abilities*` | 68 |
+| [secrets-api.md](secrets-api.md) | `speedyspec-secrets*`, `-php-runtime` (`secrets.rs`) | 16 |
 | [wp-cron.md](wp-cron.md) | `speedyspec-wp-cron*`, `-php-runtime`, `-runtime-contract`, `-server` (`php/cron.rs`) | 32 |
