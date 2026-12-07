@@ -16,6 +16,7 @@ deferred/
 - **Where:** the crate, file or function.
 - **What happens:** what someone using the software gets, in plain terms.
 - **Suggested fix:** when the review proposed one.
+- **Open question:** in place of a fix, when the finding waits on the owner's decision.
 
 When a finding is fixed, delete it and name the pull request in the commit message. When a whole file empties, delete
 the file.
