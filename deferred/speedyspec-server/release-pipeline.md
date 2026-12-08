@@ -90,3 +90,14 @@
     release-please uses `RELEASE_TOKEN` when it is set, and CI ran on release pull request #31.
 - **Suggested fix:** reorder the recovery steps (clear the label, then merge the revert), and describe the token as
   it is now.
+
+## A release pull request can be merged from a stale snapshot
+
+- **Where:** `release.yml`, the `release-please` job; the release pull request (`chore: release main`).
+- **What happens:** release-please refreshes its pull request on the next push to main, but nothing stops someone
+  merging it before that run finishes. On 2026-12-05, release pull request #193 was merged from a snapshot taken
+  before #205, and it reverted #205's `speedyspec-php-runtime` dependencies and lock entries, so main no longer
+  compiled. #208 restored them. Recorded 2026-12-07.
+- **Suggested fix:** a required check on release pull requests that fails unless the branch's base is main's current
+  head. Until then, check that the release pull request was refreshed after the last change to a `Cargo.toml` or
+  `Cargo.lock` before merging it.

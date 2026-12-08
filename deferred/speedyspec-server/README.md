@@ -92,6 +92,13 @@ Left out, because they were fixed or ruled on:
 - "Missing tests noted by the reviewer beyond those added in the fix pass" (cluster plan): the review did not name the
   tests, so there is nothing specific to record.
 
+### The admin API's shell
+
+The admin API's shell (phase 2: #205, #208, #210) left two questions for the owner, about release preparation and
+booting the prepared WordPress fork. They are in [admin-api-shell.md](admin-api-shell.md). A release pull request
+merged from a stale snapshot during that phase is recorded in [release-pipeline.md](release-pipeline.md). Recorded
+2026-12-07.
+
 ## Index
 
 | File | Area | Findings |
@@ -110,9 +117,10 @@ Left out, because they were fixed or ruled on:
 | [cluster.md](cluster.md) | `speedyspec-server-app`, `-server-infra-fs`, `-server-infra-kubernetes`, `deploy/kubernetes` | 10 |
 | [php-runtime-and-pool.md](php-runtime-and-pool.md) | `speedyspec-php`, `-php-runtime`, `-server` (`php/`) | 14 |
 | [admin-gate-and-maintenance.md](admin-gate-and-maintenance.md) | `speedyspec-server-gate`, `-server-presentation` | 3 |
-| [release-pipeline.md](release-pipeline.md) | `.github/workflows`, `scripts/release-*`, `README.md` | 10 |
+| [release-pipeline.md](release-pipeline.md) | `.github/workflows`, `scripts/release-*`, `README.md` | 11 |
 | [tests-and-deploy.md](tests-and-deploy.md) | `speedyspec-server` and `-server-infra-fs` tests, `deploy/kubernetes` | 4 |
 | [kses.md](kses.md) | `speedyspec-wp-kses*`, `-wp-html-syntax` | 6, plus 2 speed goals |
 | [text-formatting.md](text-formatting.md) | `speedyspec-wp-text*`, `-wp-html-split`, `compat/formatting` | 42, plus 3 follow-ups and 3 speed goals |
 | [unified-operation-api.md](unified-operation-api.md) | `speedyspec-operation*`, `-transport*`, `-rest*`, `-xmlrpc*`, `-abilities*` | 68 |
 | [wp-cron.md](wp-cron.md) | `speedyspec-wp-cron*`, `-php-runtime`, `-runtime-contract`, `-server` (`php/cron.rs`) | 32 |
+| [admin-api-shell.md](admin-api-shell.md) | `speedyspec-admin`, `-admin-php`, `-php-runtime` | 2 open questions |
