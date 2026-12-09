@@ -99,6 +99,13 @@ booting the prepared WordPress fork. They are in [admin-api-shell.md](admin-api-
 merged from a stale snapshot during that phase is recorded in [release-pipeline.md](release-pipeline.md). Recorded
 2026-12-07.
 
+### The admin settings screens
+
+The admin settings screens and the Settings API (ss-admin-api phase 3) merged as #227 in December 2026. The final
+review's Important findings and eight Minor ones were fixed before merge. [admin-settings.md](admin-settings.md) has
+the rest: the Minor findings judged able to wait, the gaps against WordPress found while building, and what the final
+review could not check. Recorded 2026-12-09, against main at 5031f96b.
+
 ## Index
 
 | File | Area | Findings |
@@ -124,3 +131,4 @@ merged from a stale snapshot during that phase is recorded in [release-pipeline.
 | [unified-operation-api.md](unified-operation-api.md) | `speedyspec-operation*`, `-transport*`, `-rest*`, `-xmlrpc*`, `-abilities*` | 68 |
 | [wp-cron.md](wp-cron.md) | `speedyspec-wp-cron*`, `-php-runtime`, `-runtime-contract`, `-server` (`php/cron.rs`) | 32 |
 | [admin-api-shell.md](admin-api-shell.md) | `speedyspec-admin`, `-admin-php`, `-php-runtime` | 2 open questions |
+| [admin-settings.md](admin-settings.md) | `speedyspec-admin-settings`, `-admin-privacy`, `-wp-settings*` | 9 behaviour, plus tidy-ups, tests and checks |

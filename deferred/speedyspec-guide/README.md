@@ -20,8 +20,13 @@ What follows is what is still open: the reviewer's remaining notes, and trade-of
 
 Recorded 2026-11-22.
 
+Bringing the guide up to the admin API's phase 3 (SpeedySpec/speedyspec-guide#51, #53, #54, #55 and #57) found two
+problems in the examples runner and the pipeline, in [runner-and-pipeline.md](runner-and-pipeline.md). Recorded
+2026-12-09.
+
 ## Index
 
 | File | Area | Findings |
 |---|---|---|
 | [site-theme.md](site-theme.md) | `site/src` layouts, Starlight overrides, read-progress script | 6 |
+| [runner-and-pipeline.md](runner-and-pipeline.md) | `runner/`, the `guide` pipeline | 2 |
