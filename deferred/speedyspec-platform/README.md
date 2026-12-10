@@ -10,8 +10,17 @@ The admin API's shell (phase 2) added the screen, scripts and sites contracts an
 contracts (SpeedySpec/speedyspec-platform#64). One question about the admin contracts was left for the owner. Recorded
 2026-12-07.
 
+### The admin API's content routes
+
+The content routes (phase 7) added the comments, links, dashboard and list-tables contracts and widened the admin,
+posts, media and taxonomy contracts (SpeedySpec/speedyspec-platform#86). Their open findings are in
+[content-contracts.md](content-contracts.md), and one about the screen entry's query is in
+[admin-contracts.md](admin-contracts.md). Left out, because it was fixed before the merge: `CommentWriteError::Refused`
+could not carry the error's data (it now has `data`). Recorded 2026-12-10.
+
 ## Index
 
 | File | Area | Findings |
 |---|---|---|
-| [admin-contracts.md](admin-contracts.md) | `speedyspec-admin-contracts` | 1 open question |
+| [admin-contracts.md](admin-contracts.md) | `speedyspec-admin-contracts` | 1 open question, 1 finding |
+| [content-contracts.md](content-contracts.md) | `speedyspec-wp-dashboard-contracts`, `-wp-users-contracts`, `-wp-media-contracts`, `-wp-taxonomy-contracts` | 3 |
