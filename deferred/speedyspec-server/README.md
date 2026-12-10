@@ -106,6 +106,14 @@ review's Important findings and eight Minor ones were fixed before merge. [admin
 the rest: the Minor findings judged able to wait, the gaps against WordPress found while building, and what the final
 review could not check. Recorded 2026-12-09, against main at 5031f96b.
 
+### The offline journal
+
+The admin API's offline journal (ss-admin-api phase 5) merged as #219 in December 2026. Five decisions were parked
+during the phase, to be taken before the journal carries the routes they affect: secrets in stored bodies, savepoints
+in the Unit of Work, a cap on held entries, an ambiguous COMMIT, and matching a replayed route by path. They are in
+[admin-journal.md](admin-journal.md), with the two checks that could not be run. Keeping ureq below 3.6, decided while
+fixing main for the same merge, is in [release-pipeline.md](release-pipeline.md). Recorded 2026-12-10.
+
 ## Index
 
 | File | Area | Findings |
@@ -132,3 +140,4 @@ review could not check. Recorded 2026-12-09, against main at 5031f96b.
 | [wp-cron.md](wp-cron.md) | `speedyspec-wp-cron*`, `-php-runtime`, `-runtime-contract`, `-server` (`php/cron.rs`) | 32 |
 | [admin-api-shell.md](admin-api-shell.md) | `speedyspec-admin`, `-admin-php`, `-php-runtime` | 2 open questions |
 | [admin-settings.md](admin-settings.md) | `speedyspec-admin-settings`, `-admin-privacy`, `-wp-settings*` | 9 behaviour, plus tidy-ups, tests and checks |
+| [admin-journal.md](admin-journal.md) | `speedyspec-admin-journal*`, `-php-runtime` (`journal.rs`) | 5 decisions, plus 2 checks |
