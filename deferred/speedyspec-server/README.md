@@ -114,6 +114,24 @@ in the Unit of Work, a cap on held entries, an ambiguous COMMIT, and matching a 
 [admin-journal.md](admin-journal.md), with the two checks that could not be run. Keeping ureq below 3.6, decided while
 fixing main for the same merge, is in [release-pipeline.md](release-pipeline.md). Recorded 2026-12-10.
 
+### The admin API's content routes (phase 7)
+
+The content routes for posts, media, terms, comments, links and the Dashboard (ss-admin-api phase 7) merged as #261
+in December 2026, with their contracts in SpeedySpec/speedyspec-platform#86. Each task had its own review, and the
+whole branch had three reviews, one fix wave and scoped re-reviews. [admin-content.md](admin-content.md) has the
+follow-ups outside the phase, the parked differences from WordPress, the root-relative URL change's loose ends, and
+the review findings still open. [admin-content-adapters.md](admin-content-adapters.md) has what each route waits on
+and what the PHP adapters that bind those areas must do. The contract findings are in speedyspec-platform's
+deferred findings. Recorded 2026-12-10, against main at dbc837a7.
+
+Left out, because they were fixed before the merge: `CommentWriteError::Refused` now carries the error's data; a
+thrown bulk failure now wins over a captured redirect; translated formats in posts and media go through PHP's
+`sprintf`; the empty tag delimiter in the terms search; the `id == 0` short-circuit in the term update; and 32
+smaller review findings (fakes, docs, test gaps and unreachable arms) that later tasks or the fix wave closed.
+Process notes (tests not run red first, report counts) are not carried. Seven minor notes could not be matched to code
+at main (a moved line, an order already changed, two bench docs since rewritten, and three judged negligible at
+review), so they are not carried either.
+
 ## Index
 
 | File | Area | Findings |
@@ -141,3 +159,5 @@ fixing main for the same merge, is in [release-pipeline.md](release-pipeline.md)
 | [admin-api-shell.md](admin-api-shell.md) | `speedyspec-admin`, `-admin-php`, `-php-runtime` | 2 open questions |
 | [admin-settings.md](admin-settings.md) | `speedyspec-admin-settings`, `-admin-privacy`, `-wp-settings*` | 9 behaviour, plus tidy-ups, tests and checks |
 | [admin-journal.md](admin-journal.md) | `speedyspec-admin-journal*`, `-php-runtime` (`journal.rs`) | 5 decisions, plus 2 checks |
+| [admin-content.md](admin-content.md) | `speedyspec-admin-posts`, `-media`, `-terms`, `-comments`, `-links`, `-dashboard`, `-admin-content*`, `-admin-parity` | 5 follow-ups, 4 behaviour, 3 URL, 2 tooling, 4 bench, 62 review |
+| [admin-content-adapters.md](admin-content-adapters.md) | `speedyspec-php-runtime`, `-admin-php`, the content areas' adapters | 1 binding, 11 adapter lanes |

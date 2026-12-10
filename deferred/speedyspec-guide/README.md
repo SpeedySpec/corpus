@@ -24,9 +24,14 @@ Bringing the guide up to the admin API's phase 3 (SpeedySpec/speedyspec-guide#51
 problems in the examples runner and the pipeline, in [runner-and-pipeline.md](runner-and-pipeline.md). Recorded
 2026-12-09.
 
+Pinning the guide to the admin API's content routes (SpeedySpec/speedyspec-guide#64) left the runner on an older users
+contracts release, added to [runner-and-pipeline.md](runner-and-pipeline.md). The local `bun test` failures seen then
+were checked against main: only the PHP extractor's are left, and they are added to the existing macOS finding.
+Recorded 2026-12-10.
+
 ## Index
 
 | File | Area | Findings |
 |---|---|---|
 | [site-theme.md](site-theme.md) | `site/src` layouts, Starlight overrides, read-progress script | 6 |
-| [runner-and-pipeline.md](runner-and-pipeline.md) | `runner/`, the `guide` pipeline | 2 |
+| [runner-and-pipeline.md](runner-and-pipeline.md) | `runner/`, the `guide` pipeline | 3 |
