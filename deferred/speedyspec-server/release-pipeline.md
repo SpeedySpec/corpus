@@ -101,3 +101,14 @@
 - **Suggested fix:** a required check on release pull requests that fails unless the branch's base is main's current
   head. Until then, check that the release pull request was refreshed after the last change to a `Cargo.toml` or
   `Cargo.lock` before merging it.
+
+## ureq is held below 3.6
+
+- **Where:** the workspace `Cargo.toml` (`ureq = ">=3.5, <3.6"`, which every crate inherits) and
+  `.github/dependabot.yml`, which ignores ureq 3.6 and later. Set by #252.
+- **What happens:** ureq 3.6 made aws-lc-rs its rustls crypto provider, while kube and the server use ring. With both
+  providers built in, rustls cannot pick one: the server panicked at startup, and the Kubernetes lease, `control`,
+  `keeper` and `managed` tests failed. Holding ureq at 3.5 avoids this, but its updates stop.
+- **Suggested fix:** move to ureq 3.6 with `rustls-no-provider` and name ring in every ureq agent's TLS
+  configuration, including about 24 test call sites that use `ureq::get`. Then remove the pin and the Dependabot
+  ignore. Recorded 2026-12-10.
