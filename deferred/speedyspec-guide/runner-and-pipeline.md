@@ -29,3 +29,28 @@ The examples runner in `runner/`, and the `guide` pipeline steps.
   methods the server's twins expose, so the guide does not yet document the 0.8.0 methods.
 - **Suggested fix:** move the runner to 0.8.0 when the server does (users phase 7), and document the new methods
   then.
+
+## `repoint.ts` also moves citations that have no hash yet
+
+- **Where:** the citation re-point script, used when the server pin moves.
+- **What happens:** it moves every citation that has no hash, not only the ones in the validate output it is given.
+  Run after new citations are written, it shifts them onto the wrong lines. It did so to seven new citations while the
+  guide was pinned to the admin API's phase 6E (SpeedySpec/speedyspec-guide#67); they were restored by hand.
+- **Suggested fix:** limit it to the citations named in the validate output.
+
+## The runner's `database.rs` copy is behind the pinned server
+
+- **Where:** `runner/src/database.rs`, `runner/src/sides.rs` and `runner/Cargo.toml`, at the phase 6 trust-model pin
+  (server 01dd1b06, SpeedySpec/speedyspec-guide#68).
+- **What happens:** that pin includes the server's native plugin headers and paths (#267), whose `PluginsArea` the
+  runner's copy lacks. The runner test `the_runtime_side_boots_every_worker_area` fails, so guide main CI is red.
+  SpeedySpec/speedyspec-guide#65 carries the runner change.
+- **Suggested fix:** merge #65, or copy `database.rs` again and add the `speedyspec-wp-plugins-php` dependency.
+
+## The rest-api seam misses two runtime methods
+
+- **Where:** `seams/rest-api/seam.yaml`, since the content-routes pin (server dbc837a7, SpeedySpec/speedyspec-guide#64).
+- **What happens:** the runtime adds `SpeedySpec\Rest\Internal\Adapter::empty_object` and `::empty_objects`, and the
+  seam does not list them, so the online `validate` in CI fails (`MembersListed`). The offline validate does not catch
+  it. SpeedySpec/speedyspec-guide#65 lists them.
+- **Suggested fix:** merge #65, or list both methods in the seam.

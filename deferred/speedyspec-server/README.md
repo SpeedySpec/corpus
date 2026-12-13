@@ -132,6 +132,13 @@ Process notes (tests not run red first, report counts) are not carried. Seven mi
 at main (a moved line, an order already changed, two bench docs since rewritten, and three judged negligible at
 review), so they are not carried either.
 
+### The admin API's connected installations
+
+The admin API's phase 6 (connected installations) merged as #214, #235, #258, #265 and #271. Its final whole-branch
+review's Critical and Important findings were fixed in #271. What was left for later on purpose, and the clippy
+failures on main seen during the phase, are in [admin-connected-installations.md](admin-connected-installations.md).
+Recorded 2026-12-12.
+
 ## Index
 
 | File | Area | Findings |
@@ -161,3 +168,4 @@ review), so they are not carried either.
 | [admin-journal.md](admin-journal.md) | `speedyspec-admin-journal*`, `-php-runtime` (`journal.rs`) | 5 decisions, plus 2 checks |
 | [admin-content.md](admin-content.md) | `speedyspec-admin-posts`, `-media`, `-terms`, `-comments`, `-links`, `-dashboard`, `-admin-content*`, `-admin-parity` | 5 follow-ups, 4 behaviour, 3 URL, 2 tooling, 4 bench, 62 review |
 | [admin-content-adapters.md](admin-content-adapters.md) | `speedyspec-php-runtime`, `-admin-php`, the content areas' adapters | 1 binding, 11 adapter lanes |
+| [admin-connected-installations.md](admin-connected-installations.md) | `speedyspec-admin-members*`, `-admin-php`, `-admin-rest`, `-front-wire`, `-php-front`, `-php-runtime` | 3 security, 2 gaps, 2 contracts, 1 check |
