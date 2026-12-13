@@ -29,9 +29,15 @@ contracts release, added to [runner-and-pipeline.md](runner-and-pipeline.md). Th
 were checked against main: only the PHP extractor's are left, and they are added to the existing macOS finding.
 Recorded 2026-12-10.
 
+Pinning the guide to the admin API's phase 6E and its trust model (SpeedySpec/speedyspec-guide#67 and #68) found a bug
+in the re-point script and left guide main CI red on two runner and seam gaps, added to
+[runner-and-pipeline.md](runner-and-pipeline.md). One operator-page conflict is in [admin-pages.md](admin-pages.md).
+Recorded 2026-12-12.
+
 ## Index
 
 | File | Area | Findings |
 |---|---|---|
 | [site-theme.md](site-theme.md) | `site/src` layouts, Starlight overrides, read-progress script | 6 |
-| [runner-and-pipeline.md](runner-and-pipeline.md) | `runner/`, the `guide` pipeline | 3 |
+| [runner-and-pipeline.md](runner-and-pipeline.md) | `runner/`, the `guide` pipeline | 6 |
+| [admin-pages.md](admin-pages.md) | `content/install/connected-installations.mdx`, `content/speedyspec/admin/` | 1 |
