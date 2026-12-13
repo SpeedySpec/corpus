@@ -34,10 +34,13 @@ in the re-point script and left guide main CI red on two runner and seam gaps, a
 [runner-and-pipeline.md](runner-and-pipeline.md). One operator-page conflict is in [admin-pages.md](admin-pages.md).
 Recorded 2026-12-12.
 
+The admin API's phase 9 pages for the `after_switch_theme` guard pair say they list parameters that do not exist,
+added to [admin-pages.md](admin-pages.md). Recorded 2026-12-12.
+
 ## Index
 
 | File | Area | Findings |
 |---|---|---|
 | [site-theme.md](site-theme.md) | `site/src` layouts, Starlight overrides, read-progress script | 6 |
 | [runner-and-pipeline.md](runner-and-pipeline.md) | `runner/`, the `guide` pipeline | 6 |
-| [admin-pages.md](admin-pages.md) | `content/install/connected-installations.mdx`, `content/speedyspec/admin/` | 1 |
+| [admin-pages.md](admin-pages.md) | `content/install/connected-installations.mdx`, `content/speedyspec/admin/` | 2 |
