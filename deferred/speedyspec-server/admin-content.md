@@ -8,23 +8,13 @@ What each route waits on, and what the PHP adapters that bind those areas must d
 
 ## Follow-ups outside the phase
 
-### Admin sign-on forwards WordPress's session cookies
-
-- **Where:** `speedyspec-admin-shell/src/sign_on.rs`, `send_cookies`.
-- **What happens:** a same-site sign-on asks `Authentication::sign_on` for cookies, then sends WordPress's
-  `AUTH`/`LOGGED_IN` cookie lines beside the carrier cookie. While `Authentication` is unbound nothing is sent. Once
-  users phase 7 binds it, a sign-on mints WordPress session cookies. The JWT is meant to be the session, so a
-  signed-in admin would also be signed in to WordPress by cookie.
-- **Suggested fix:** on the admin side, stop asking for and forwarding WordPress's cookies; send only the carrier
-  cookie. Do it before users phase 7 merges.
-
 ### Scenarios waiting on `Authentication`
 
 - **Where:** `speedyspec-admin-parity/scenarios`: 113 scenarios disabled as "Authentication is not bound" (settings
   86, members 17, shell 10).
 - **What happens:** they are skipped on replay, so signed-in answers in those areas are not compared with WordPress.
-- **Suggested fix:** enable them once users phase 7 (server `feat/users-phase-7`) merges and binds
-  `Authentication`.
+- **Suggested fix:** enable them and replay. Users phase 7 (SpeedySpec/speedyspec-server#266) has merged and binds
+  `Authentication`, and admin sign-on no longer forwards WordPress's cookies (SpeedySpec/speedyspec-server#269).
 
 ### Some areas were not replayed after the empty-array change
 
